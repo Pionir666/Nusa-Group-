@@ -1,8 +1,6 @@
 {
-  "name": "nusa-prototype-manager",
+  "name": "nusa-group",
   "version": "1.0.0",
   "private": true,
-  "description": "Prototype Manager Nusa Group (MG01-MG04)",
-  "scripts": { "test": "node tes/uji-fungsional.js" },
-  "devDependencies": { "playwright": "^1.40.0" }
+  "scripts": { "test": "node tes/cek.js" }
 }
