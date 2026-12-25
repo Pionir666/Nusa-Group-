@@ -1,0 +1,40 @@
+/* ===== Nusa Group Manager — Design Tokens ===== */
+:root{
+  /* Typeface */
+  --n-font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --n-font-head:'DM Sans','Inter',system-ui,sans-serif;
+
+  /* Brand */
+  --n-primary-900:#0A3640; --n-primary-800:#0C4753; --n-primary-700:#0E5A6B; --n-primary-600:#127287;
+  --n-primary-200:#B7D9E0; --n-primary-100:#D8EAEE; --n-primary-50:#EDF6F8;
+  --n-accent-700:#8A5A0F; --n-accent-600:#A8741A; --n-accent-200:#EBD3A0; --n-accent-100:#F6E7C8; --n-accent-50:#FBF4E4;
+
+  /* Neutral */
+  --n-ink:#14262B; --n-text:#1F3036; --n-muted:#53666C; --n-placeholder:#5E7077; --n-disabled:#9AAAB0;
+  --n-border:#D3DCDF; --n-border-strong:#7A9097; --n-divider:#E5EBED;
+  --n-bg:#F3F6F7; --n-surface:#FFFFFF; --n-surface-2:#F8FAFB; --n-surface-3:#EEF2F3;
+
+  /* Semantic */
+  --n-success-700:#1B6B45; --n-success-100:#E5F4EC; --n-success-300:#9FD4B8;
+  --n-warning-700:#8A4B08; --n-warning-100:#FEF1D6; --n-warning-300:#F0C87A;
+  --n-danger-700:#B42318;  --n-danger-100:#FDECEA;  --n-danger-300:#F1A9A2;
+
+  /* Spacing (4 pt grid) */
+  --n-s1:4px; --n-s2:8px; --n-s3:12px; --n-s4:16px; --n-s5:24px; --n-s6:32px; --n-s7:48px; --n-s8:64px;
+
+  /* Radius */
+  --n-r-sm:6px; --n-r-md:10px; --n-r-lg:14px; --n-r-pill:999px;
+
+  /* Elevation */
+  --n-shadow-1:0 1px 2px rgba(20,38,43,.06),0 1px 3px rgba(20,38,43,.08);
+  --n-shadow-2:0 8px 24px rgba(20,38,43,.16);
+  --n-shadow-3:0 20px 48px rgba(20,38,43,.28);
+  --n-scrim:rgba(10,30,36,.48);
+
+  /* Type scale */
+  --n-fs-xs:12px; --n-fs-sm:13px; --n-fs-base:14px; --n-fs-md:16px; --n-fs-lg:20px; --n-fs-xl:24px; --n-fs-2xl:32px;
+
+  /* Controls */
+  --n-control-h:40px; --n-control-h-sm:32px;
+  --n-focus:0 0 0 3px rgba(18,114,135,.35);
+}
