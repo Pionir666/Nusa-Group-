@@ -9,7 +9,7 @@ function alertBox(kind,title,body,extra){const icn=kind==='error'||kind==='warni
 
 /* kerangka halaman: topbar + konten + kaki */
 const NAV=[['venue','Venue','venue.html'],['ballroom','Konfigurasi Ballroom','ballroom.html'],['penutupan','Penutupan Venue','penutupan.html'],['monitoring','Monitoring Persiapan','monitoring.html']];
-function topbar(a){return `<header class="n-topbar"><a class="n-brand" href="venue.html"><span class="n-brand__mark">${ic('building')}</span>NUSA GROUP</a><nav class="n-nav" aria-label="Menu Manager">${NAV.map(n=>`<a href="${n[2]}" ${a===n[0]?'aria-current="page"':''}>${n[1]}</a>`).join('')}</nav><div class="n-role"><span>Manager</span><span class="n-avatar" aria-hidden="true">MG</span></div></header>`}
+function topbar(a){return `<header class="n-topbar"><a class="n-brand" href="venue.html">NUSA GROUP</a><nav class="n-nav" aria-label="Menu Manager">${NAV.map(n=>`<a href="${n[2]}" data-label="${n[1]}" ${a===n[0]?'aria-current="page"':''}>${n[1]}</a>`).join('')}</nav><div class="n-role"><span>Manager</span><span class="n-avatar" aria-hidden="true">MG</span></div></header>`}
 function shell(a,body){return `${topbar(a)}<main class="n-page" id="main">${body}</main><div class="n-footer">Prototype Manager · data demo · hari ini diatur ${DEMO_NOW.getDate()} ${MON[DEMO_NOW.getMonth()]} ${DEMO_NOW.getFullYear()} · <a href="#" data-act="reset-demo">Reset data demo</a></div>`}
 function pagehead(title,sub,actions){return `<div class="n-pagehead"><div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="n-pagehead__actions">${actions||''}</div></div>`}
 

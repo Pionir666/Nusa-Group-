@@ -19,6 +19,7 @@ Buka `index.html` (atau `venue.html`) di Chrome/Edge. Bisa dibuka langsung dari 
 ```
 css/        tokens.css (token desain --n-*), components.css (komponen .n-*), fonts.css
 assets/fonts/  Inter dan DM Sans (lokal)
+js/analytics.js  Microsoft Clarity (hanya aktif di domain production)
 js/core/    kode dasar semua halaman
   utils.js    fungsi bantu (esc, rupiah, tanggal)
   icons.js    ikon SVG
@@ -40,6 +41,15 @@ tes/        uji otomatis Playwright
 - Aksi tombol memakai atribut `data-act="nama-aksi"` dan dipetakan ke `Page.actions['nama-aksi']`.
 - Data demo disimpan di sessionStorage selama tab terbuka. Tautan "Reset data demo" di kaki halaman mengembalikan data awal.
 - Pindah halaman saat ada perubahan belum disimpan memunculkan dialog konfirmasi.
+
+## Publikasi untuk UX testing (GitHub, Vercel, Clarity)
+Prototype ini situs statis: tanpa build, tanpa database.
+1. Buat repository GitHub (mis. `nusa-manager-pionir666`) dengan isi folder ini di root repo (jangan ada folder proyek di dalam folder proyek). `.gitignore` sudah disiapkan.
+2. Di Vercel: New Project, pilih repository tersebut, Framework Preset `Other`, Root Directory `./`, Build/Output/Install Command dikosongkan, tanpa environment variable. Pakai plan Hobby (non-komersial).
+3. Di Microsoft Clarity: buat project Website dengan URL production Vercel, ambil Project ID.
+4. Buka `js/analytics.js`, isi `CLARITY_ID` dan sesuaikan `PRODUCTION_HOSTS` dengan domain Vercel, lalu commit dan push. Vercel akan redeploy otomatis.
+5. Buka domain production di browser biasa, lakukan satu sesi uji, tunggu rekaman muncul di Clarity.
+Saat menganalisis, filter Entry URL production dan browser manusia; abaikan HeadlessChrome dan URL preview. Beritahu responden bahwa interaksi direkam.
 
 ## Menjalankan uji (opsional)
 Perlu Node.js dan Playwright: `npm install` lalu `npx playwright install chromium`, kemudian `npm test`.
