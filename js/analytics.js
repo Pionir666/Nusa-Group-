@@ -4,7 +4,7 @@
    Isi CLARITY_ID dan PRODUCTION_HOSTS setelah deploy; selama masih "ISI_..." tidak ada yang dikirim. */
 (function () {
   var CLARITY_ID = '1023o30s6ko';
-  var PRODUCTION_HOSTS = ['nusa-manager-pionir666.vercel.app'];
+  var PRODUCTION_HOSTS = ['nusa-group-pionir666.vercel.app'];
   var ok = CLARITY_ID.indexOf('ISI_') !== 0 && PRODUCTION_HOSTS.indexOf(location.hostname) !== -1;
   window.NusaAnalytics = { enabled: ok };
   if (!ok) return;
