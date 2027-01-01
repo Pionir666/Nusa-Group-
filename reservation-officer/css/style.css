@@ -1,0 +1,278 @@
+:root {
+  --hijau: #003d28;
+  --teks: #1f2937;
+  --gelap: #222;
+  --aktif: #374151;
+  --garis: #d1d5db;
+  --garis-halus: #e1e4e8;
+  --putih: #fff;
+}
+* {
+    box-sizing:border-box}
+    body {
+      margin:0;
+      font:13px/1.5 Inter,"Segoe UI",sans-serif;
+      color:var(--teks);
+      background:var(--putih)}
+      nav {
+        background:var(--hijau);
+        color:var(--putih);
+        display:flex;
+        align-items:center;
+        gap:16px;
+        padding:8px 28px;
+        min-height:50px;
+        flex-wrap:wrap}
+        nav b {
+          font-size:17px;
+          padding-right:24px;
+          border-right:1px solid #ffffff30}
+          nav button {
+            background:none;
+            border:0;
+            color:var(--putih);
+            font-weight:500}
+            nav button.on {
+              background:var(--aktif)}
+              nav span {
+                margin-left:auto}
+                main {
+                  padding:18px 28px;
+                  max-width:1280px;
+                  margin:auto}
+                  h1 {
+                    margin:4px 0 12px;
+                    font-size:25px}
+                    h3 {
+                      margin:0 0 8px;
+                      font-size:15px}
+                      .box {
+                        border:1px solid var(--garis-halus);
+                        border-radius:8px;
+                        padding:16px;
+                        margin-bottom:8px}
+                        .two {
+                          display:grid;
+                          grid-template-columns:2.4fr 1fr;
+                          gap:14px;
+                          align-items:start}
+                          .srch {
+                            grid-template-columns:270px minmax(0,1fr)}
+                            .g {
+                              display:grid;
+                              grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+                              gap:10px}
+                              .f {
+                                display:flex;
+                                gap:14px;
+                                align-items:center;
+                                flex-wrap:wrap}
+                                .end {
+                                  justify-content:flex-end}
+                                  .sp {
+                                    justify-content:space-between}
+                                    label {
+                                      display:block;
+                                      font-weight:500;
+                                      margin-bottom:8px}
+                                      input,select,textarea {
+                                        width:100%;
+                                        font:inherit;
+                                        border:1px solid var(--garis);
+                                        border-radius:6px;
+                                        padding:7px;
+                                        background:var(--putih)}
+                                        input[type=checkbox] {
+                                          width:auto;
+                                          accent-color:var(--gelap);
+                                          margin-right:6px}
+                                          button {
+                                            font:600 13px inherit;
+                                            font-family:inherit;
+                                            border:1px solid var(--gelap);
+                                            background:var(--gelap);
+                                            color:var(--putih);
+                                            border-radius:6px;
+                                            padding:8px 14px;
+                                            cursor:pointer}
+                                            .o {
+                                              background:var(--putih);
+                                              color:var(--gelap);
+                                              border-color:#cbd0d6}
+                                              .full {
+                                                width:100%}
+                                                button:disabled {
+                                                  background:#e5e7eb;
+                                                  color:#777;
+                                                  border-color:var(--garis)}
+                                                  .chip {
+                                                    display:inline-block;
+                                                    background:#f1f2f4;
+                                                    border:1px solid #dcdfe3;
+                                                    border-radius:20px;
+                                                    padding:1px 10px;
+                                                    font-size:11px;
+                                                    font-weight:500}
+                                                    .dk {
+                                                      background:var(--gelap);
+                                                      color:var(--putih)}
+                                                      .img {
+                                                        width:92px;
+                                                        height:60px;
+                                                        background:var(--garis);
+                                                        border-radius:6px}
+                                                        .m {
+                                                          color:#6b7280}
+                                                          .venue {
+                                                            display:grid;
+                                                            grid-template-columns:92px 1fr auto;
+                                                            gap:12px}
+                                                            .venue>div:last-child {
+                                                              text-align:right;
+                                                              display:flex;
+                                                              flex-direction:column;
+                                                              justify-content:space-between;
+                                                              align-items:flex-end}
+                                                              table {
+                                                                width:100%;
+                                                                border-collapse:collapse}
+                                                                th {
+                                                                  background:#f3f4f6;
+                                                                  font-size:11px}
+                                                                  td,th {
+                                                                    text-align:left;
+                                                                    padding:13px 10px;
+                                                                    border-bottom:1px solid #e5e7eb}
+                                                                    .scroll {
+                                                                      overflow-x:auto}
+                                                                      dialog {
+                                                                        border:0;
+                                                                        border-radius:8px;
+                                                                        padding:24px;
+                                                                        width:min(360px,92vw);
+                                                                        text-align:center}
+                                                                        dialog::backdrop {
+                                                                          background:#2b34448a}
+                                                                          @media(max-width:700px) {
+                                                                            .two,.srch {
+                                                                              grid-template-columns:1fr}
+                                                                              .venue {
+                                                                                grid-template-columns:1fr}
+                                                                              }
+                                                                              .ic {
+                                                                                width:16px;
+                                                                                height:16px;
+                                                                                fill:none;
+                                                                                stroke:currentColor;
+                                                                                stroke-width:2;
+                                                                                vertical-align:-3px;
+                                                                                margin-right:6px}
+                                                                                .av {
+                                                                                  display:inline-grid;
+                                                                                  place-items:center;
+                                                                                  width:30px;
+                                                                                  height:30px;
+                                                                                  border:1px solid var(--putih);
+                                                                                  border-radius:50%;
+                                                                                  margin-right:8px}
+                                                                                  .av .ic {
+                                                                                    margin:0}
+                                                                                    .g>* {
+                                                                                      min-width:0}
+                                                                                      input,select {
+                                                                                        min-width:0}
+                                                                                        @media(max-width:700px) {
+                                                                                          nav {
+                                                                                            padding:8px 10px;
+                                                                                            gap:4px}
+                                                                                            nav b {
+                                                                                              flex:1;
+                                                                                              border:0}
+                                                                                              nav span {
+                                                                                                font-size:0}
+                                                                                                nav .av {
+                                                                                                  margin:0}
+                                                                                                  nav button {
+                                                                                                    order:2;
+                                                                                                    flex:1;
+                                                                                                    padding:6px 2px;
+                                                                                                    font-size:11px}
+                                                                                                    nav .ic {
+                                                                                                      display:block;
+                                                                                                      margin:0 auto 2px}
+                                                                                                      main {
+                                                                                                        padding:14px}
+                                                                                                        td,th {
+                                                                                                          white-space:nowrap}
+                                                                                                        }
+                                                                                                        button {
+                                                                                                          background:var(--hijau);
+                                                                                                          border-color:var(--hijau)}
+                                                                                                          button:hover:enabled {
+                                                                                                            filter:brightness(1.25)}
+                                                                                                            button.o {
+                                                                                                              background:var(--putih);
+                                                                                                              color:var(--hijau);
+                                                                                                              border-color:var(--hijau)}
+                                                                                                              button.o:hover:enabled {
+                                                                                                                background:#e6f2ec;
+                                                                                                                filter:none}
+                                                                                                                button:disabled,button.o:disabled {
+                                                                                                                  background:#e5e7eb;
+                                                                                                                  color:#777;
+                                                                                                                  border-color:var(--garis)}
+                                                                                                                  nav button {
+                                                                                                                    background:none;
+                                                                                                                    border:0}
+                                                                                                                    nav button.on {
+                                                                                                                      background:#ffffff2b}
+                                                                                                                      input[type=checkbox] {
+                                                                                                                        accent-color:var(--hijau)}
+                                                                                                                        .chip {
+                                                                                                                          background:#e6f2ec;
+                                                                                                                          border-color:#b7d6c6;
+                                                                                                                          color:var(--hijau)}
+                                                                                                                          .chip.dk {
+                                                                                                                            background:var(--hijau);
+                                                                                                                            color:var(--putih)}
+                                                                                                                            th {
+                                                                                                                              background:#e6f2ec;
+                                                                                                                              color:var(--hijau)}
+                                                                                                                              input:focus,textarea:focus,button:focus-visible {
+                                                                                                                                outline:2px solid #2f8f66}
+                                                                                                                                summary {
+                                                                                                                                  color:var(--hijau);
+                                                                                                                                  cursor:pointer}
+                                                                                                                                  .chip.red {
+                                                                                                                                    background:#fdecea;
+                                                                                                                                    border-color:#f1b8b3;
+                                                                                                                                    color:#a3261b}
+                                                                                                                                    .chip.yel {
+                                                                                                                                      background:#fff4d6;
+                                                                                                                                      border-color:#e8c468;
+                                                                                                                                      color:#7a5200}
+                                                                                                                                      .chip.gry {
+                                                                                                                                        background:#eef0f2;
+                                                                                                                                        border-color:#cfd4da;
+                                                                                                                                        color:#4b5563}
+                                                                                                                                        .venue {
+                                                                                                                                          grid-template-columns:140px 1fr auto}
+                                                                                                                                          img.img {
+                                                                                                                                            width:140px;
+                                                                                                                                            height:94px;
+                                                                                                                                            display:block}
+                                                                                                                                            #st.good {
+                                                                                                                                              background:#e6f5ec;
+                                                                                                                                              border-color:#4caf7d;
+                                                                                                                                              color:#0f5c38}
+                                                                                                                                              #st.bad {
+                                                                                                                                                background:#fdecea;
+                                                                                                                                                border-color:#e5847a;
+                                                                                                                                                color:#a3261b}
+                                                                                                                                                @media(max-width:700px) {
+                                                                                                                                                  .venue {
+                                                                                                                                                    grid-template-columns:1fr}
+                                                                                                                                                    img.img {
+                                                                                                                                                      width:100%;
+                                                                                                                                                      height:130px}
+                                                                                                                                                    }

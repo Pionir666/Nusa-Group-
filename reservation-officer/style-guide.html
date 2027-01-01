@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nusa Group - Style Guide</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Style Guide Nusa Group</h1>
+<h3>Warna</h3><div class="g"><div class="box"><div style="height:48px;border:1px solid var(--garis);background:var(--hijau)"></div><b>--hijau</b><br>#003d28</div><div class="box"><div style="height:48px;border:1px solid var(--garis);background:var(--teks)"></div><b>--teks</b><br>#1f2937</div><div class="box"><div style="height:48px;border:1px solid var(--garis);background:var(--gelap)"></div><b>--gelap</b><br>#222</div><div class="box"><div style="height:48px;border:1px solid var(--garis);background:var(--aktif)"></div><b>--aktif</b><br>#374151</div><div class="box"><div style="height:48px;border:1px solid var(--garis);background:var(--garis)"></div><b>--garis</b><br>#d1d5db</div><div class="box"><div style="height:48px;border:1px solid var(--garis);background:var(--garis-halus)"></div><b>--garis-halus</b><br>#e1e4e8</div><div class="box"><div style="height:48px;border:1px solid var(--garis);background:var(--putih)"></div><b>--putih</b><br>#fff</div></div>
+<h3>Tipografi</h3><div class="box"><h1>Heading 1 · 25px</h1><h3>Heading 3 · 15px</h3><p>Teks isi · 13px · Inter / Segoe UI</p></div>
+<h3>Tombol</h3><div class="box f"><button>Utama</button><button class="o">Sekunder</button><button disabled>Nonaktif</button></div>
+<h3>Komponen reusable</h3><div class="box" id="k"></div>
+</main>
+<script src="js/komponen.js"></script>
+<script>
+const esc = s => String(s);
+document.getElementById('k').innerHTML = '<p><b>chip(status)</b></p>' + ['Confirmed', 'Tentative', 'Cancelled', 'Belum Dikerjakan'].map(s => chip(s)).join(' ')
+  + '<p><b>info(label, nilai)</b></p>' + info('Venue', 'Ballroom A')
+  + '<p><b>inp(label, id, nilai)</b></p>' + inp('Nama Pelanggan', 'contoh', 'Andi')
+  + '<p><b>checks(daftar, terpilih)</b></p>' + checks(['AC', 'Kursi'], ['AC']);
+</script>
+</body>
+</html>

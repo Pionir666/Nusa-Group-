@@ -1,0 +1,23 @@
+/* ===== Menu ganti peran (dipakai Manager dan Reservation Officer) =====
+   Warna ditulis langsung karena kedua sisi memakai style guide berbeda. */
+.n-rolemenu{position:relative;margin-left:auto}
+.n-rolemenu .n-rolemenu__btn{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 8px;margin:0 -8px 0 0;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer;order:0;flex:none}
+.n-rolemenu .n-rolemenu__btn:hover:enabled,.n-rolemenu .n-rolemenu__btn[aria-expanded=true]{background:rgba(255,255,255,.12);color:#fff;filter:none}
+.n-rolemenu .n-rolemenu__btn:focus-visible{outline:2px solid #fff;outline-offset:1px;box-shadow:none}
+.n-rolemenu__chev,.n-rolemenu__check{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n-rolemenu__btn[aria-expanded=true] .n-rolemenu__chev{transform:rotate(180deg)}
+.n-rolemenu .av{margin:0}
+.n-rolemenu__panel{position:absolute;right:-8px;top:calc(100% + 8px);z-index:40;width:250px;padding:8px;background:#fff;color:#1F3036;border:1px solid #D3DCDF;border-radius:10px;box-shadow:0 8px 24px rgba(20,38,43,.16);text-align:left;font-size:14px}
+.n-rolemenu__panel[hidden]{display:none}
+.n-rolemenu__panel p{margin:4px 8px 6px;font-size:12px;color:#53666C}
+.n-rolemenu__panel ul{list-style:none;margin:0;padding:0}
+.n-rolemenu__panel a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px;border-radius:6px;color:#1F3036;font-weight:500;text-decoration:none}
+.n-rolemenu__panel a:hover{background:#EEF2F3}
+.n-rolemenu__panel a:focus-visible{outline:2px solid #127287;outline-offset:-2px;box-shadow:none}
+.n-rolemenu__panel a[aria-current]{font-weight:700}
+.n-rolemenu__panel .n-rolemenu__check{margin-left:auto}
+.n-rolemenu__panel .n-rolemenu__code{display:grid;place-items:center;width:28px;height:28px;margin:0;border-radius:50%;background:#EEF2F3;color:#1F3036;font-size:11px;font-weight:600}
+@media (max-width:860px){.n-rolemenu__label{display:none}}
+/* layar sedang di sisi Reservation Officer: profil tetap di ujung kanan supaya menu tidak terpotong */
+@media (min-width:480px) and (max-width:700px){nav .n-rolemenu{order:3}}
+@media (max-width:479px){nav .n-rolemenu{position:static}nav .n-rolemenu__panel{position:fixed;right:8px;top:56px}}

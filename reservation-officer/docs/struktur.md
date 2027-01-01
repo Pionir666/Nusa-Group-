@@ -1,0 +1,9 @@
+- index.html: pencarian venue
+- ballroom.html: detail venue
+- venue.html: buat reservasi
+- venue-ubah.html: edit reservasi
+- daftar-reservasi.html, reservasi-detail.html
+- monitoring.html, monitoring-detail.html
+- style-guide.html: style guide dan komponen
+- js/komponen.js: komponen reusable
+- testing-plan.md, testing-script.md

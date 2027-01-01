@@ -15,6 +15,13 @@ Buka `index.html` (atau `venue.html`) di Chrome/Edge. Bisa dibuka langsung dari 
 | `monitoring-detail.html?id=r1` | MG04 Detail persiapan (id: r1–r5) | `js/pages/monitoring-detail.js` |
 | `docs/style-guide.html` | Style guide dan komponen reusable | — |
 
+## Peran dan ganti peran
+Proyek ini memuat dua peran. Klik profil di ujung kanan topbar untuk berpindah.
+- **Manager**: halaman di root (`venue.html`, `ballroom.html`, `penutupan.html`, `monitoring.html`, dst.).
+- **Reservation Officer** (dari branch hyewon): seluruhnya di `reservation-officer/`, dengan CSS dan JS sendiri. Dipisah folder karena beberapa nama berkas sama dengan milik Manager.
+- Menu ganti peran: `js/core/role.js` dan `css/role.css`, dipakai kedua sisi. Peran baru ditambah lewat daftar `ROLES`.
+- Data kedua peran masih terpisah: Manager di sessionStorage, Reservation Officer di localStorage.
+
 ## Struktur
 ```
 css/        tokens.css (token desain --n-*), components.css (komponen .n-*), fonts.css
