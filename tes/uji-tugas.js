@@ -1,0 +1,28 @@
+/* Menjalankan jalur ideal 5 tugas usability testing (T1-T5) dan memeriksa end state-nya. */
+const { chromium } = require('playwright');const {url}=require('./helpers');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1366,height:768}});const p=await c.newPage();let f=0;const errs=[];
+p.on('pageerror',e=>errs.push(e.message));const ok=(n,v)=>{console.log((v?'PASS ':'FAIL ')+n);if(!v)f++};
+const nav=t=>p.click(`.n-nav a:has-text("${t}")`),txt=()=>p.innerText('#app');
+await p.goto(url('venue.html'));
+await nav('Monitoring Persiapan');await p.waitForURL(/monitoring/);let t=await txt();
+ok('T1 Ballroom A dan Meeting Room 2 ditandai perlu perhatian',/2 hari lagi/.test(t)&&/3 hari lagi/.test(t));
+await p.click('tr:has-text("Auditorium") >> text=Lihat detail');await p.waitForURL(/monitoring-detail/);t=await txt();
+ok('T2 Auditorium Siap Digunakan 8/8',/Siap Digunakan/i.test(t)&&/8\s*(\/|dari)\s*8/.test(t)&&/15[.:]30/.test(t));
+await nav('Venue');await p.waitForURL(/\/venue\.html/);
+await p.click('tr:has-text("Meeting Room 2") >> text=Ubah');await p.waitForURL(/venue-ubah/);
+await p.click('text=Tambah fasilitas >> nth=0');await p.waitForTimeout(150);
+await p.fill('#pop-input','papan tulis');await p.click('[data-act=pop-add]');await p.click('[data-act=save-edit] >> nth=0');await p.waitForURL(/\/venue\.html/);await p.waitForTimeout(150);
+ok('T3 pesan berhasil muncul',await p.locator('.n-toast').count()===1);
+const mr=await p.evaluate(()=>{const v=JSON.stringify(S.data);return (v.match(/papan tulis/gi)||[]).length});
+await p.click('tr:has-text("Meeting Room 2") >> text=Ubah');await p.waitForURL(/venue-ubah/);
+ok('T3 papan tulis tersimpan hanya di satu layout (Boardroom)',mr===1&&/papan tulis/i.test((await txt()).split(/U-Shape/)[0]+''));
+await nav('Konfigurasi Ballroom');await p.waitForURL(/ballroom/);await p.click('.n-configcard >> nth=0');await p.waitForTimeout(250);await p.fill('#f-price','12500000');await p.click('[data-act=save-edit] >> nth=-1');await p.waitForTimeout(200);
+ok('T4 harga Ballroom A Rp12.500.000 tampil di kartu',(await p.locator('.n-configcard >> nth=0').innerText()).includes('Rp12.500.000'));
+await nav('Penutupan Venue');await p.waitForURL(/penutupan/);await p.click('[data-act=add-closure]');
+await p.selectOption('#c-venue','Ballroom A');await p.fill('#c-sd','2027-01-05');await p.fill('#c-st','08:00');await p.fill('#c-ed','2027-01-06');await p.fill('#c-et','17:00');await p.fill('#c-reason','Uji perawatan T5');
+await p.click('[data-act=save-closure]');await p.waitForTimeout(150);ok('T5 percobaan pertama ditolak karena bentrok',await p.locator('.n-conflict').count()>0);
+await p.fill('#c-sd','2027-01-07');await p.fill('#c-ed','2027-01-08');await p.click('[data-act=save-closure]');await p.waitForTimeout(250);
+ok('T5 tersimpan setelah tanggal diubah',await p.locator('tr',{hasText:'Uji perawatan T5'}).count()>=1);
+await p.reload();await p.waitForTimeout(150);ok('Data tetap ada setelah halaman dimuat ulang',await p.locator('tr',{hasText:'Uji perawatan T5'}).count()>=1);
+const c2=await b.newContext();const p2=await c2.newPage();await p2.goto(url('penutupan.html'));ok('Jendela baru (Incognito) memakai data awal',await p2.locator('tr',{hasText:'Uji perawatan T5'}).count()===0);
+console.log(errs.join()||'tidak ada error');console.log('FAILS '+f);await b.close();process.exit(f?1:0)})();

@@ -49,14 +49,13 @@ tes/        uji otomatis Playwright
 - Data demo disimpan di sessionStorage selama tab terbuka. Tautan "Reset data demo" di kaki halaman mengembalikan data awal.
 - Pindah halaman saat ada perubahan belum disimpan memunculkan dialog konfirmasi.
 
-## Publikasi untuk UX testing (GitHub, Vercel, Clarity)
-Prototype ini situs statis: tanpa build, tanpa database.
-1. Buat repository GitHub (mis. `nusa-manager-pionir666`) dengan isi folder ini di root repo (jangan ada folder proyek di dalam folder proyek). `.gitignore` sudah disiapkan.
-2. Di Vercel: New Project, pilih repository tersebut, Framework Preset `Other`, Root Directory `./`, Build/Output/Install Command dikosongkan, tanpa environment variable. Pakai plan Hobby (non-komersial).
-3. Di Microsoft Clarity: buat project Website dengan URL production Vercel, ambil Project ID.
-4. Buka `js/analytics.js`, isi `CLARITY_ID` dan sesuaikan `PRODUCTION_HOSTS` dengan domain Vercel, lalu commit dan push. Vercel akan redeploy otomatis.
-5. Buka domain production di browser biasa, lakukan satu sesi uji, tunggu rekaman muncul di Clarity.
-Saat menganalisis, filter Entry URL production dan browser manusia; abaikan HeadlessChrome dan URL preview. Beritahu responden bahwa interaksi direkam.
+## Publikasi dan UX testing (GitHub, Vercel, Clarity)
+- Alamat production: https://nusa-group-pionir666.vercel.app. Setiap push ke `main` memicu deploy ulang otomatis; jangan push selama periode pengujian.
+- Clarity diatur di `js/analytics.js` (`CLARITY_ID`, `PRODUCTION_HOSTS`) dan dipanggil dari semua halaman Manager dan Reservation Officer. Hanya aktif di alamat production.
+- Sesi responden: buka jendela Incognito baru ke `/venue.html?peserta=U01` (U02, U03, atau PILOT1 untuk uji coba). Kode muncul di Clarity sebagai custom tag `peserta`. Isi kode saja, jangan nama.
+- Cek cepat di Console: `NusaAnalytics` harus menampilkan `enabled: true` dan kode peserta.
+- Di Clarity, atur Settings > Masking > Relaxed supaya angka terbaca di rekaman.
+- Saat analisis, abaikan sesi tanpa tag `peserta`, HeadlessChrome, dan URL preview. Beritahu responden bahwa interaksi direkam.
 
 ## Menjalankan uji (opsional)
 Perlu Node.js dan Playwright: `npm install` lalu `npx playwright install chromium`, kemudian `npm test`.
