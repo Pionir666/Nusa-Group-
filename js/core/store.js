@@ -1,7 +1,7 @@
 /* Penyimpanan data demo antar halaman (sessionStorage).
    Data tetap ada selama tab yang sama terbuka; "Reset data demo" mengembalikan data awal. */
 const Store=(()=>{
-  const KD='nusa.mgr.data.v1',KF='nusa.mgr.flash',KP='nusa.mgr.pref.';
+  const KD='nusa.mgr.data.v2',KF='nusa.mgr.flash',KP='nusa.mgr.pref.';
   const ss=()=>{try{return window.sessionStorage}catch(e){return null}};
   return{
     load(){try{const raw=ss()&&ss().getItem(KD);if(raw)return JSON.parse(raw)}catch(e){}return buildData()},

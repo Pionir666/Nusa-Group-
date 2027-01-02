@@ -1,5 +1,5 @@
 /* Data demo — diambil dari SRS Nusa Group. Isian deskripsi, catatan, dan jam selesai adalah contoh. */
-const DEMO_NOW=new Date('2026-12-28T09:00:00');
+const DEMO_NOW=new Date('2027-01-02T09:00:00');
 /* Saran di popover Tambah fasilitas: hanya fasilitas yang ada di SRS. Manager tetap bisa mengetik fasilitas lain. */
 const COMMON_FACILITIES=['Panggung','Panggung besar','Area panggung','Sound system','Proyektor','Layar presentasi','Kursi','Kursi permanen','Meja','Meja bundar','Meja rapat','AC','Wi-Fi','Sumber listrik','Pencahayaan area'];
 function L(name,cap,fac,terms){return{id:uid('l'),name,cap,facilities:fac.slice(),terms}}
@@ -31,24 +31,24 @@ function buildData(){
         L('Banquet',220,['Panggung besar','Sound system','Meja bundar','Kursi','AC'],'Menggunakan Ballroom A dan B sebagai satu ruang tanpa sekat.')]}
     ],
     closures:[
-      {id:'c1',venue:'Meeting Room 1',start:'2027-01-10T08:00',end:'2027-01-11T17:00',reason:'Perawatan AC'},
-      {id:'c2',venue:'Ballroom B',start:'2027-01-14T08:00',end:'2027-01-15T17:00',reason:'Perawatan panggung'},
-      {id:'c3',venue:'Outdoor Garden',start:'2027-01-20T08:00',end:'2027-01-21T17:00',reason:'Penataan taman'}
+      {id:'c1',venue:'Meeting Room 1',start:'2027-01-15T08:00',end:'2027-01-16T17:00',reason:'Perawatan AC'},
+      {id:'c2',venue:'Ballroom B',start:'2027-01-19T08:00',end:'2027-01-20T17:00',reason:'Perawatan panggung'},
+      {id:'c3',venue:'Outdoor Garden',start:'2027-01-25T08:00',end:'2027-01-26T17:00',reason:'Penataan taman'}
     ],
     reservations:[
-      {id:'r1',venue:'Ballroom A',event:'Seminar',customer:'PT Maju Bersama',status:'Persiapan',start:'2026-12-30T09:00',end:'2026-12-30T15:00',
-       items:[['Pemeriksaan instalasi listrik',1,'Aman, kapasitas daya cukup.',0,'26 Des, 16.30'],['Pembersihan lantai',1,'',0,'26 Des, 17.15'],['Penataan meja registrasi',1,'',0,'26 Des, 17.40'],['Pengecekan pintu darurat',1,'Semua pintu bebas hambatan.',1,'26 Des, 18.00'],
+      {id:'r1',venue:'Ballroom A',event:'Seminar',customer:'PT Maju Bersama',status:'Persiapan',start:'2027-01-04T09:00',end:'2027-01-04T15:00',
+       items:[['Pemeriksaan instalasi listrik',1,'Aman, kapasitas daya cukup.',0,'31 Des, 16.30'],['Pembersihan lantai',1,'',0,'31 Des, 17.15'],['Penataan meja registrasi',1,'',0,'31 Des, 17.40'],['Pengecekan pintu darurat',1,'Semua pintu bebas hambatan.',1,'31 Des, 18.00'],
               ['Penataan kursi layout Theater',0,'Menunggu kursi tambahan dari gudang.',2,'','Sedang Dikerjakan'],['Pemeriksaan panggung',0,'Menunggu pemeriksaan teknisi.',0,'','Sedang Dikerjakan'],['Pemasangan proyektor',0,'',0,'','Belum Dikerjakan'],['Pengecekan sound system',0,'',0,'','Belum Dikerjakan'],['Pengecekan AC',0,'',0,'','Belum Dikerjakan'],['Pembersihan ruangan',0,'',0,'','Belum Dikerjakan']]},
-      {id:'r2',venue:'Meeting Room 2',event:'Rapat',customer:'CV Sinar Jaya',status:'Confirmed',start:'2026-12-31T10:00',end:'2026-12-31T12:00',
+      {id:'r2',venue:'Meeting Room 2',event:'Rapat',customer:'CV Sinar Jaya',status:'Confirmed',start:'2027-01-05T10:00',end:'2027-01-05T12:00',
        items:[['Penataan meja rapat Boardroom',0,'',0,'','Belum Dikerjakan'],['Pemasangan layar presentasi',0,'',0,'','Belum Dikerjakan'],['Pengecekan Wi-Fi',0,'',0,'','Belum Dikerjakan'],['Pengecekan AC',0,'',0,'','Belum Dikerjakan'],['Penyiapan kursi',0,'',0,'','Belum Dikerjakan'],['Pembersihan ruangan',0,'',0,'','Belum Dikerjakan']]},
-      {id:'r3',venue:'Auditorium',event:'Seminar',customer:'Universitas Nusantara',status:'Siap Digunakan',start:'2027-01-02T13:00',end:'2027-01-02T17:00',readyAt:'27 Des 2026, 15.30',
-       items:[['Pemeriksaan panggung',1,'',0,'26 Des, 10.00'],['Pengecekan proyektor',1,'',0,'26 Des, 10.30'],['Pengecekan sound system',1,'Sound system berfungsi baik.',0,'26 Des, 11.00'],['Pengecekan AC',1,'',0,'26 Des, 13.00'],['Pembersihan kursi',1,'',0,'27 Des, 09.00'],['Pembersihan lantai',1,'',0,'27 Des, 10.00'],['Pengecekan pintu darurat',1,'',0,'27 Des, 13.00'],['Penataan meja registrasi',1,'',1,'27 Des, 15.00']]},
-      {id:'r4',venue:'Grand Ballroom (A + B)',event:'Pernikahan',customer:'Keluarga Hartono',status:'Persiapan',start:'2027-01-05T09:00',end:'2027-01-05T16:00',
-       items:[['Pembukaan sekat Ballroom A dan B',1,'',0,'27 Des, 09.00'],['Pemeriksaan panggung besar',1,'',0,'27 Des, 10.00'],['Penataan meja bundar',1,'',0,'27 Des, 13.00'],['Pengecekan sound system',1,'',0,'27 Des, 14.00'],['Pengecekan proyektor',1,'',0,'27 Des, 15.00'],['Pengecekan AC',1,'',0,'27 Des, 16.00'],['Pembersihan lantai',1,'',0,'27 Des, 17.00'],
+      {id:'r3',venue:'Auditorium',event:'Seminar',customer:'Universitas Nusantara',status:'Siap Digunakan',start:'2027-01-07T13:00',end:'2027-01-07T17:00',readyAt:'1 Jan 2027, 15.30',
+       items:[['Pemeriksaan panggung',1,'',0,'31 Des, 10.00'],['Pengecekan proyektor',1,'',0,'31 Des, 10.30'],['Pengecekan sound system',1,'Sound system berfungsi baik.',0,'31 Des, 11.00'],['Pengecekan AC',1,'',0,'31 Des, 13.00'],['Pembersihan kursi',1,'',0,'1 Jan, 09.00'],['Pembersihan lantai',1,'',0,'1 Jan, 10.00'],['Pengecekan pintu darurat',1,'',0,'1 Jan, 13.00'],['Penataan meja registrasi',1,'',1,'1 Jan, 15.00']]},
+      {id:'r4',venue:'Grand Ballroom (A + B)',event:'Pernikahan',customer:'Keluarga Hartono',status:'Persiapan',start:'2027-01-10T09:00',end:'2027-01-10T16:00',
+       items:[['Pembukaan sekat Ballroom A dan B',1,'',0,'1 Jan, 09.00'],['Pemeriksaan panggung besar',1,'',0,'1 Jan, 10.00'],['Penataan meja bundar',1,'',0,'1 Jan, 13.00'],['Pengecekan sound system',1,'',0,'1 Jan, 14.00'],['Pengecekan proyektor',1,'',0,'1 Jan, 15.00'],['Pengecekan AC',1,'',0,'1 Jan, 16.00'],['Pembersihan lantai',1,'',0,'1 Jan, 17.00'],
               ['Dekorasi pelaminan',0,'Menunggu vendor dekorasi.',1,'','Sedang Dikerjakan'],['Penataan kursi',0,'',0,'','Belum Dikerjakan'],['Pengecekan pencahayaan',0,'',0,'','Belum Dikerjakan'],['Penyiapan area registrasi',0,'',0,'','Belum Dikerjakan'],['Pembersihan ruangan',0,'',0,'','Belum Dikerjakan']]},
-      {id:'r5',venue:'Outdoor Garden',event:'Pernikahan',customer:'Keluarga Prasetyo',status:'Confirmed',start:'2027-01-12T16:00',end:'2027-01-12T21:00',
+      {id:'r5',venue:'Outdoor Garden',event:'Pernikahan',customer:'Keluarga Prasetyo',status:'Confirmed',start:'2027-01-17T16:00',end:'2027-01-17T21:00',
        items:['Penataan area panggung','Penataan meja bundar','Pengecekan sound system','Pemasangan pencahayaan area','Pengecekan sumber listrik','Pemangkasan taman','Pembersihan area','Penyiapan tenda cadangan','Pengecekan toilet'].map(n=>[n,0,'',0,'','Belum Dikerjakan'])},
-      {id:'r6',venue:'Ballroom A',event:'Rapat',customer:'PT Karya Mandiri',status:'Tentative',start:'2027-01-06T08:00',end:'2027-01-06T12:00',items:[]}
+      {id:'r6',venue:'Ballroom A',event:'Rapat',customer:'PT Karya Mandiri',status:'Tentative',start:'2027-01-11T08:00',end:'2027-01-11T12:00',items:[]}
     ]
   };
 }

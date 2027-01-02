@@ -22,7 +22,7 @@ Proyek ini memuat dua peran. Klik profil di ujung kanan topbar untuk berpindah.
 - Menu ganti peran: `js/core/role.js` dan `css/role.css`, dipakai kedua sisi. Peran baru ditambah lewat daftar `ROLES`.
 - Foto venue yang disimpan Manager tampil di pencarian dan detail venue Reservation Officer selama masih di tab yang sama.
 - Data lain kedua peran masih terpisah: Manager di sessionStorage, Reservation Officer di localStorage.
-- Tanggal demo Reservation Officer: 9 November 2026 pukul 09.00 (`SEKARANG` di `reservation-officer/js/data.js`). Tautan "Reset data demo" di kaki halaman mengembalikan data awal.
+- Tanggal demo Reservation Officer: 2 Januari 2027 pukul 09.00 (`SEKARANG` di `reservation-officer/js/data.js`). Tautan "Reset data demo" di kaki halaman mengembalikan data awal.
 - Uji 35 test case Reservation Officer: `tes/uji-reservation-officer.js`. Satu hal belum tercakup: daftar pekerjaan Operational Staff (TC-RO03-05), karena halamannya belum ada.
 
 ## Struktur
@@ -34,7 +34,7 @@ js/core/    kode dasar semua halaman
   utils.js    fungsi bantu (esc, rupiah, tanggal)
   icons.js    ikon SVG
   art.js      ilustrasi placeholder (pengganti foto)
-  data.js     data demo dari SRS + tanggal demo (28 Des 2026)
+  data.js     data demo dari SRS + tanggal demo (2 Jan 2027)
   store.js    penyimpanan antar halaman (sessionStorage), flash message, reset
   ui.js       komponen tampilan (pill, field, alert, topbar, dialog, toast)
   app.js      runtime: render, event umum, go() dengan penjaga perubahan belum disimpan
@@ -65,4 +65,4 @@ Perlu Node.js dan Playwright: `npm install` lalu `npx playwright install chromiu
 
 ## Catatan
 - Foto venue adalah ilustrasi placeholder. Fitur foto (JPG/PNG, maks. 2 MB, maks. 6 foto) adalah asumsi desain, tidak ada di SRS.
-- Tanggal "hari ini" dikunci 28 Des 2026 agar peringatan "mendekati waktu" selalu sama.
+- Tanggal "hari ini" dikunci 2 Jan 2027 agar peringatan "mendekati waktu" selalu sama.

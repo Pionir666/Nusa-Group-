@@ -19,9 +19,9 @@ ok('T3 papan tulis tersimpan hanya di satu layout (Boardroom)',mr===1&&/papan tu
 await nav('Konfigurasi Ballroom');await p.waitForURL(/ballroom/);await p.click('.n-configcard >> nth=0');await p.waitForTimeout(250);await p.fill('#f-price','12500000');await p.click('[data-act=save-edit] >> nth=-1');await p.waitForTimeout(200);
 ok('T4 harga Ballroom A Rp12.500.000 tampil di kartu',(await p.locator('.n-configcard >> nth=0').innerText()).includes('Rp12.500.000'));
 await nav('Penutupan Venue');await p.waitForURL(/penutupan/);await p.click('[data-act=add-closure]');
-await p.selectOption('#c-venue','Ballroom A');await p.fill('#c-sd','2027-01-05');await p.fill('#c-st','08:00');await p.fill('#c-ed','2027-01-06');await p.fill('#c-et','17:00');await p.fill('#c-reason','Uji perawatan T5');
+await p.selectOption('#c-venue','Ballroom A');await p.fill('#c-sd','2027-01-10');await p.fill('#c-st','08:00');await p.fill('#c-ed','2027-01-11');await p.fill('#c-et','17:00');await p.fill('#c-reason','Uji perawatan T5');
 await p.click('[data-act=save-closure]');await p.waitForTimeout(150);ok('T5 percobaan pertama ditolak karena bentrok',await p.locator('.n-conflict').count()>0);
-await p.fill('#c-sd','2027-01-07');await p.fill('#c-ed','2027-01-08');await p.click('[data-act=save-closure]');await p.waitForTimeout(250);
+await p.fill('#c-sd','2027-01-12');await p.fill('#c-ed','2027-01-13');await p.click('[data-act=save-closure]');await p.waitForTimeout(250);
 ok('T5 tersimpan setelah tanggal diubah',await p.locator('tr',{hasText:'Uji perawatan T5'}).count()>=1);
 await p.reload();await p.waitForTimeout(150);ok('Data tetap ada setelah halaman dimuat ulang',await p.locator('tr',{hasText:'Uji perawatan T5'}).count()>=1);
 const c2=await b.newContext();const p2=await c2.newPage();await p2.goto(url('penutupan.html'));ok('Jendela baru (Incognito) memakai data awal',await p2.locator('tr',{hasText:'Uji perawatan T5'}).count()===0);

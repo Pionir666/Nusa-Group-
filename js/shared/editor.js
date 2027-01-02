@@ -95,7 +95,7 @@ const Editor={
   <div class="n-row" style="flex-wrap:wrap"><div class="n-f1" style="min-width:420px">${info}</div><div style="flex:1;min-width:420px">${Editor.photoCard(ed)}</div></div>
   <div><h2 style="font-size:var(--n-fs-lg)">Layout, kapasitas, fasilitas, dan ketentuan</h2><p class="n-muted" style="margin:4px 0 0">Fasilitas dan ketentuan penggunaan diatur per layout.</p></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--n-s4)">${d.layouts.map((l,i)=>Editor.layoutCard(ed,l,i,fixed)).join('')}</div>
-  ${!fixed&&d.layouts.length<3?`<div><button class="n-btn n-btn--secondary" id="addlayout" data-act="add-layout">${ic('plus')}Tambah layout</button>${err.addlayout?`<div class="n-error-text" style="margin-top:6px">${ic('alert')}${esc(err.addlayout)}</div>`:''}</div>`:''}
+  ${!fixed?`<div><button class="n-btn n-btn--secondary" id="addlayout" data-act="add-layout">${ic('plus')}Tambah layout</button>${err.addlayout?`<div class="n-error-text" style="margin-top:6px">${ic('alert')}${esc(err.addlayout)}</div>`:''}</div>`:''}
   <div style="display:flex;justify-content:flex-end;gap:var(--n-s3)"><button class="n-btn n-btn--secondary" data-act="cancel-edit">Batal</button><button class="n-btn n-btn--primary" data-act="save-edit">Simpan perubahan</button></div>`;
   },
 

@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | 1 | Cari venue untuk seminar 200 orang dengan proyektor dan AC | Muncul daftar venue yang sesuai | | | |
 | 2 | Lihat detail Ballroom A | Tampil pilihan layout dan harga | | | |
-| 3 | Buat reservasi Ballroom A, layout Theater, 30 Desember 2026, 09.00-12.00 | Muncul pesan berhasil, status Tentative | | | |
+| 3 | Buat reservasi Ballroom A, layout Theater, 6 Januari 2027, 09.00-12.00 | Muncul pesan berhasil, status Tentative | | | |
 | 4 | Buat reservasi kedua pada venue dan jadwal yang sama | Muncul peringatan jadwal bentrok, tombol nonaktif | | | |
 | 5 | Ubah jumlah peserta pada reservasi Andi Pratama | Muncul pesan perubahan disimpan | | | |
 | 6 | Konfirmasi reservasi Andi Pratama dengan DP Rp3.600.000 dan bukti bayar | Status menjadi Confirmed | | | |

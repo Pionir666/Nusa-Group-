@@ -26,7 +26,7 @@ function ilustrasi(nm) {
 const ID_MANAGER = { 'Ballroom A': 'A', 'Ballroom B': 'B', 'Grand Ballroom (A + B)': 'G', 'Auditorium': 'aud', 'Meeting Room 1': 'mr1', 'Meeting Room 2': 'mr2', 'Outdoor Garden': 'og' };
 function daftarFoto(nm) {
     const bawaan = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(FOTO[nm]) + '?width=600';
-    const m = baca(sessionStorage, 'nusa.mgr.data.v1', null), x = m && [...m.configs, ...m.venues].find(o => o.id == ID_MANAGER[nm]);
+    const m = baca(sessionStorage, 'nusa.mgr.data.v2', null), x = m && [...m.configs, ...m.venues].find(o => o.id == ID_MANAGER[nm]);
     const a = x ? x.photos.map(p => p.src || bawaan) : [];
     return a.length ? a : [bawaan];
 }

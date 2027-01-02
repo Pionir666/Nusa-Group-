@@ -41,12 +41,12 @@ const OUT=process.env.OUT||require('path').join(ROOT,'hifi-png');fs.mkdirSync(OU
  await snap(p,'mg03-tambah','MG03','Tambah periode penutupan','Pop-up kosong, 4 isian tanggal dan jam terpisah','Modal · Field · Select · Input date/time');
  await p.click('[data-act=save-closure]');await p.waitForTimeout(250);
  await snap(p,'mg03-tambah-error','MG03','Tambah periode penutupan','Error: isian wajib belum lengkap','Alert error · Field is-invalid');
- await p.selectOption('#c-venue','Ballroom A');await p.fill('#c-sd','2027-01-05');await p.fill('#c-st','08:00');await p.fill('#c-ed','2027-01-06');await p.fill('#c-et','17:00');await p.fill('#c-reason','Perawatan panggung');await p.waitForTimeout(250);
+ await p.selectOption('#c-venue','Ballroom A');await p.fill('#c-sd','2027-01-10');await p.fill('#c-st','08:00');await p.fill('#c-ed','2027-01-11');await p.fill('#c-et','17:00');await p.fill('#c-reason','Perawatan panggung');await p.waitForTimeout(250);
  await p.locator('.n-modal').evaluate(e=>{e.scrollTop=e.scrollHeight}).catch(()=>{});
  await snap(p,'mg03-dampak','MG03','Tambah periode penutupan','Dampak penutupan Ballroom A pada venue terkait','Modal · Impact · Pill');
  await p.click('[data-act=save-closure]');await p.waitForTimeout(300);await p.evaluate(()=>{const m=document.querySelector('.n-modal');m&&(m.scrollTop=0)});
  await snap(p,'mg03-bentrok','MG03','Tambah periode penutupan','Ditolak: bentrok dengan 2 reservasi aktif','Alert error · Conflict · Pill status');
- await p.fill('#c-sd','2027-01-07');await p.fill('#c-ed','2027-01-08');await p.click('[data-act=save-closure]');await p.waitForTimeout(300);
+ await p.fill('#c-sd','2027-01-12');await p.fill('#c-ed','2027-01-13');await p.click('[data-act=save-closure]');await p.waitForTimeout(300);
  await snap(p,'mg03-tersimpan','MG03','Penutupan venue','Periode baru tersimpan','Tabel · Toast',1);
  await p.locator('tr',{hasText:'Penataan taman'}).locator('[data-act=del-closure]').click();await p.waitForTimeout(250);
  await snap(p,'mg03-hapus','MG03','Hapus periode penutupan','Dialog konfirmasi','Modal kecil · Tombol danger');await p.close();
