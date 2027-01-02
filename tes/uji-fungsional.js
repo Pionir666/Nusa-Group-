@@ -10,10 +10,10 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  // ---- MG01 daftar
  ok(await p.locator('tbody tr').count()===5,'TC-01 daftar 5 venue');
  ok(await p.locator('tr',{hasText:'Ballroom'}).first().locator('text=Lihat').count()===1,'TC-01 Ballroom hanya tombol Lihat');
- await p.click('text=Lihat >> nth=0');await p.waitForTimeout(200);
+ await p.click('[data-act=open-ballroom]');await p.waitForTimeout(200);
  ok(await p.locator('.n-drawer').count()===1&&(await p.locator('.n-drawer').innerText()).includes('Grand Ballroom'),'TC-02 panel ringkasan Ballroom');
  await p.keyboard.press('Escape');await p.waitForTimeout(100);ok(await p.locator('.n-drawer').count()===0,'TC-02 Esc menutup panel');
- await p.click('text=Lihat >> nth=0');await p.click('.n-drawer >> text=Buka Konfigurasi Ballroom');await p.waitForTimeout(250);
+ await p.click('[data-act=open-ballroom]');await p.click('.n-drawer >> text=Buka Konfigurasi Ballroom');await p.waitForTimeout(250);
  ok(here()==='ballroom.html','TC-02 tombol menuju Konfigurasi Ballroom');
  // ---- MG01 ubah
  await at('venue.html');await p.click('a[aria-label="Ubah Meeting Room 2"]');await p.waitForTimeout(250);
@@ -37,11 +37,14 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  fs.writeFileSync('/tmp/bad.gif',Buffer.from('R0lGODlhAQABAAAAACw=','base64'));fs.writeFileSync('/tmp/big.png',Buffer.concat([Buffer.from('89504e47','hex'),Buffer.alloc(2.5*1024*1024)]));
  await p.setInputFiles('#photo-input','/tmp/bad.gif');await p.waitForTimeout(150);ok((await p.locator('[role=alert]').allInnerTexts()).join().includes('JPG atau PNG'),'TC-08 gif ditolak');
  await p.setInputFiles('#photo-input','/tmp/big.png');await p.waitForTimeout(150);ok((await p.locator('[role=alert]').allInnerTexts()).join().includes('2 MB'),'TC-09 file besar ditolak');
- await p.setInputFiles('#photo-input','/tmp/ok.png');await p.waitForTimeout(400);ok(await p.locator('.n-photo--tile').count()===1,'foto ke-2 masuk');
- await p.setInputFiles('#photo-input',['/tmp/ok.png','/tmp/ok.png','/tmp/ok.png']);await p.waitForTimeout(500);
- ok(await p.locator('.n-photo--tile').count()===3&&await p.locator('#upload-btn').count()===0,'TC-10 maks 4 foto');
+ await p.setInputFiles('#photo-input','/tmp/ok.png');await p.waitForTimeout(400);ok(await p.locator('.n-gallery__thumb').count()===2&&await p.locator('.n-gallery__thumb[aria-pressed=true]').getAttribute('data-i')==='1','foto ke-2 masuk dan langsung terpilih');
+ const tg=()=>p.locator('.n-gallery').evaluate(e=>e.offsetHeight);const t2=await tg();await p.setInputFiles('#photo-input',Array(5).fill('/tmp/ok.png'));await p.waitForTimeout(600);
+ ok(await p.locator('.n-gallery__thumb').count()===6&&await p.locator('#upload-btn').count()===0&&(await p.locator('.n-error-text').innerText()).includes('1 foto tidak ditambahkan'),'TC-10 maks 6 foto, kelebihannya diberi tahu');
+ ok(Math.abs(await tg()-t2)<=1&&new Set(await p.locator('.n-gallery__thumb').evaluateAll(a=>a.map(x=>x.offsetTop))).size===1,'TC-10 thumbnail satu baris, tinggi kartu tetap');
+ await p.click('#foto2');await p.click('[data-act=main-photo]');await p.waitForTimeout(100);ok((await p.locator('.n-gallery__view').innerText()).includes('Foto utama')&&await p.locator('[data-act=main-photo]').count()===0,'jadikan foto utama');
+ await p.click('#foto2');
  await p.click('[data-act=del-photo][data-i="2"]');await p.waitForTimeout(120);ok(await p.locator('[role=alertdialog]').count()===1,'TC-11 konfirmasi hapus foto');
- await p.click('[data-act=confirm-yes]');await p.waitForTimeout(120);ok(await p.locator('.n-photo--tile').count()===2,'TC-11 foto terhapus');
+ await p.click('[data-act=confirm-yes]');await p.waitForTimeout(120);ok(await p.locator('.n-gallery__thumb').count()===5,'TC-11 foto terhapus');
  await p.click('[data-act=del-layout][data-i="1"]');await p.click('[data-act=confirm-yes]');await p.waitForTimeout(120);
  ok(await p.locator('.n-layoutcard').count()===1&&await p.locator('[data-act=del-layout]').count()===0,'TC-12 hapus layout; layout terakhir tidak bisa dihapus');
  // dirty guard: klik menu lain
@@ -71,15 +74,15 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  await p.click('[data-act=confirm-yes]');await p.waitForTimeout(300);ok(here()==='ballroom.html?c=B','Ya, buang pindah ke Ballroom B');
  // ---- MG03
  await at('penutupan.html');
- await p.click('[data-act=add-closure]');await p.click('[data-act=save-closure]');await p.waitForTimeout(120);
+ await p.click('[data-act=add-closure]');const dmp=()=>p.locator('#impact').innerText();ok((await dmp()).includes('Lengkapi venue, tanggal mulai, jam mulai'),'dampak belum diperiksa saat isian kosong');await p.click('[data-act=save-closure]');await p.waitForTimeout(120);
  ok((await p.locator('#err-summary').innerText()).includes('6 isian belum lengkap'),'TC-18 validasi popup kosong');
- await p.selectOption('#c-venue','Ballroom A');await p.fill('#c-sd','2027-01-05');await p.fill('#c-st','08:00');await p.fill('#c-ed','2027-01-06');await p.fill('#c-et','17:00');await p.fill('#c-reason','Perawatan panggung');await p.waitForTimeout(120);
+ await p.selectOption('#c-venue','Ballroom A');await p.fill('#c-sd','2027-01-05');await p.fill('#c-st','08:00');await p.fill('#c-ed','2027-01-06');await p.fill('#c-et','17:00');ok((await dmp()).includes('Memeriksa'),'dampak: sedang memeriksa');await p.fill('#c-reason','Perawatan panggung');await p.waitForTimeout(600);ok((await dmp()).includes('2 reservasi aktif berbenturan'),'dampak: bentrok terlihat sebelum disimpan');ok(await p.isEnabled('#c-venue')&&(await p.locator('#c-venue-help').innerText()).includes('Grand Ballroom (A + B) ikut tertutup'),'dropdown venue tetap aktif dan dampaknya dijelaskan');await p.click('[data-for=c-sd]');ok(await p.evaluate(()=>document.activeElement.id)==='c-sd','ikon kalender membuka isian tanggal');await p.keyboard.press('Escape');if(!await p.locator('.n-modal').count())ok(false,'Esc menutup form, bukan hanya kalender');
  ok(await p.locator('#err-summary').count()===0,'error hilang saat diperbaiki');
  const imp=await p.locator('.n-modal').innerText();ok(imp.includes('Tidak tersedia')&&imp.includes('Tetap tersedia'),'TC-19 dampak penutupan');
  await p.click('[data-act=save-closure]');await p.waitForTimeout(150);
  const t=await p.locator('#err-summary').innerText();ok(t.includes('2 reservasi aktif')&&t.includes('Grand Ballroom')&&t.includes('Tentative'),'TC-20 bentrok 2 reservasi');
  ok(await p.locator('#c-sd.is-invalid').count()===1,'TC-20 tanggal ditandai');
- await p.fill('#c-sd','2027-01-07');await p.fill('#c-ed','2027-01-08');await p.waitForTimeout(100);ok(await p.locator('.n-conflict').count()===0,'TC-21 bentrok hilang saat tanggal diubah');
+ await p.fill('#c-sd','2027-01-07');await p.fill('#c-ed','2027-01-08');await p.waitForTimeout(600);ok((await dmp()).includes('Tidak ada reservasi yang berbenturan'),'dampak: aman setelah tanggal diubah');ok(await p.locator('.n-conflict').count()===0,'TC-21 bentrok hilang saat tanggal diubah');
  await p.click('[data-act=save-closure]');await p.waitForTimeout(250);ok(await p.locator('tr',{hasText:'Perawatan panggung'}).count()>=1,'TC-21 periode tersimpan');
  await p.goto(url('monitoring.html'));await p.goto(url('penutupan.html'));await p.waitForTimeout(250);ok(await p.locator('tr',{hasText:'Perawatan panggung'}).count()>=1,'periode bertahan setelah pindah halaman');
  await p.locator('tr',{hasText:'Meeting Room 1'}).locator('[data-act=edit-closure]').click();await p.waitForTimeout(120);
@@ -104,6 +107,10 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  await p.locator('tr',{hasText:'Auditorium'}).locator('text=Lihat detail').click();await p.waitForTimeout(250);
  ok((await p.locator('.n-alert--success').innerText()).includes('Siap Digunakan'),'TC-29 banner Siap Digunakan');
  await at('monitoring-detail.html?id=zzz');ok((await p.locator('[role=alert]').innerText()).includes('tidak ditemukan'),'id tidak dikenal: pesan tidak ditemukan');
+ // foto Manager tampil di Reservation Officer (tab yang sama)
+ await at('venue-ubah.html?id=mr2');const f0=await p.locator('.n-gallery__thumb').count();await p.setInputFiles('#photo-input','/tmp/ok.png');await p.waitForTimeout(400);await p.click('.n-pagehead [data-act=save-edit]');await p.waitForTimeout(300);
+ await p.route('**/commons.wikimedia.org/**',r=>r.abort());await at('reservation-officer/ballroom.html?v=6');ok(f0>0&&await p.locator('.galeri .strip button').count()===f0+1,'RO: foto unggahan Manager tampil di detail venue');
+ await p.click('.galeri .strip button >> nth=-1');ok((await p.locator('#gb img').getAttribute('src')).startsWith('data:image/jpeg'),'RO: foto dipilih tampil besar');await at('monitoring.html');
  // reset
  await p.click('[data-act=reset-demo]');await p.waitForTimeout(350);
  ok(here()==='venue.html'&&(await p.locator('tr',{hasText:'Meeting Room 2'}).innerText()).includes('Rp4.000.000'),'Reset data demo mengembalikan data awal');

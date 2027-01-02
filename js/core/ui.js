@@ -1,10 +1,12 @@
 /* Komponen tampilan bersama (mengembalikan string HTML) */
 function pill(t,k){return `<span class="n-pill n-pill--${k}">${esc(t)}</span>`}
-function statusKind(s){return{Confirmed:'info',Persiapan:'warning','Siap Digunakan':'success',Tentative:'neutral','Sedang Dikerjakan':'warning','Belum Dikerjakan':'neutral',Selesai:'success'}[s]||'neutral'}
+function statusKind(s){return{Confirmed:'info',Persiapan:'warning','Siap Digunakan':'success',Tentative:'warning','Sedang Dikerjakan':'warning','Belum Dikerjakan':'neutral',Selesai:'success'}[s]||'neutral'}
 function photoStyle(p){if(p.src)return `background-image:url('${p.src}')`;const[k,v]=p.art.split(':');return `background-image:${nusaArt(k,+v)}`}
 function thumb(o){const p=o.photos&&o.photos[0];return p?`<div class="n-photo n-photo--thumb" style="${photoStyle(p)}" role="img" aria-label="Foto ${esc(o.name)}"></div>`:`<div class="n-photo n-photo--thumb n-photo--empty">Belum<br>ada foto</div>`}
 function progress(done,total,cls){const pct=total?Math.round(done/total*100):0;return `<div class="n-progress ${cls||''} ${done===total&&total?'n-progress--done':''}" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${pct}%"></i></div>`}
 function field(id,label,inner,o){o=o||{};return `<div class="n-field ${o.err?'is-invalid':''}">${label?`<label class="n-label" for="${id}">${label}${o.opt?' <span class="n-opt">(opsional)</span>':''}</label>`:''}${inner}${o.help&&!o.err?`<div class="n-help">${o.help}</div>`:''}${o.err?`<div class="n-error-text" id="${id}-err">${ic('alert')}<span>${esc(o.err)}</span></div>`:''}</div>`}
+/* isian tanggal/jam: bisa diketik, atau dipilih lewat tombol ikon di kanan */
+function pickField(type,id,label,bind,val,o){o=o||{};const nm=type==='date'?'kalender':'pilihan jam';return field(id,label,`<div class="n-affix n-pick"><input type="${type}" class="n-input ${o.err||o.bad?'is-invalid':''}" id="${id}" data-b="${bind}" value="${esc(val)}"><button type="button" class="n-affix__btn" data-act="open-picker" data-for="${id}" aria-label="Buka ${nm} untuk ${esc(label.toLowerCase())}" title="Buka ${nm}">${ic(type==='date'?'cal':'clock')}</button></div>`,{err:o.err})}
 function alertBox(kind,title,body,extra){const icn=kind==='error'||kind==='warning'?'alert':kind==='success'?'check':'info';return `<div class="n-alert n-alert--${kind}" ${kind==='error'?'role="alert" tabindex="-1" id="err-summary"':''}>${ic(icn)}<div style="flex:1"><span class="n-alert__title">${title}</span>${body||''}</div>${extra||''}</div>`}
 
 /* kerangka halaman: topbar + konten + kaki */

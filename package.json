@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "Prototype Manager Nusa Group (MG01-MG04)",
-  "scripts": { "test": "node tes/uji-fungsional.js && node tes/uji-peran.js && node tes/uji-tugas.js" },
+  "scripts": { "test": "node tes/uji-fungsional.js && node tes/uji-peran.js && node tes/uji-tugas.js && node tes/uji-reservation-officer.js" },
   "devDependencies": { "playwright": "^1.40.0" }
 }

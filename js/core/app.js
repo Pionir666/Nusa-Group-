@@ -38,6 +38,7 @@ const CoreActions={
   'confirm-no'(){U().confirm=null;render()},
   'close-confirm-bg'(el,e){if(e.target===el){U().confirm=null;render()}},
   'goto-field'(el,e){e.preventDefault();const f=document.getElementById(el.dataset.k);if(f){f.scrollIntoView({block:'center'});f.focus()}},
+  'open-picker'(el){const i=document.getElementById(el.dataset.for);if(!i)return;i.focus();try{i.showPicker()}catch(e){}},
   'reset-demo'(el,e){e.preventDefault();Store.reset();Store.flash('Data demo dikembalikan ke awal.');location.href='venue.html'}
 };
 

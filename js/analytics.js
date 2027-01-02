@@ -5,7 +5,7 @@
    sebagai custom tag "peserta", sehingga rekaman bisa difilter per responden di Clarity.
    Isi hanya kode (U01, U02, PILOT1), jangan nama. */
 (function () {
-  var CLARITY_ID = '1023o30s6ko-';
+  var CLARITY_ID = '1023o30s6ko';
   var PRODUCTION_HOSTS = ['nusa-group-pionir666.vercel.app'];
   var ok = CLARITY_ID.indexOf('ISI_') !== 0 && PRODUCTION_HOSTS.indexOf(location.hostname) !== -1;
   var peserta = '';

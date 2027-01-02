@@ -7,7 +7,7 @@ const OUT=process.env.OUT||require('path').join(ROOT,'hifi-png');fs.mkdirSync(OU
  const snap=async(p,id,mg,title,state,comps,full)=>{n++;const f=`${OUT}/${String(n).padStart(2,'0')}-${id}.png`;await p.waitForTimeout(150);await p.screenshot({path:f,fullPage:!!full});meta.push({f,mg,title,state,comps})};
  let p=await mk('venue.html');
  await snap(p,'mg01-daftar','MG01','Daftar venue','Default','Topbar · Tabel · Pill · Tombol sekunder · Catatan',1);
- await p.click('text=Lihat >> nth=0');await p.waitForTimeout(250);
+ await p.click('[data-act=open-ballroom]');await p.waitForTimeout(250);
  await snap(p,'mg01-ringkasan-ballroom','MG01','Ringkasan Ballroom (panel samping)','Buka dari tombol Lihat','Drawer · Foto · Chip · Tombol utama');await p.close();
  p=await mk('venue-ubah.html?id=mr2');
  await snap(p,'mg01-ubah-meeting-room-2','MG01','Ubah Meeting Room 2','Default','Breadcrumb · Kartu · Field · Affix · Foto · Kartu layout · Chip · Alert info',1);

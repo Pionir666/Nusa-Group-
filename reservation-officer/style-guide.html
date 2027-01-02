@@ -17,7 +17,7 @@
 <script src="js/komponen.js"></script>
 <script>
 const esc = s => String(s);
-document.getElementById('k').innerHTML = '<p><b>chip(status)</b></p>' + ['Confirmed', 'Tentative', 'Cancelled', 'Belum Dikerjakan'].map(s => chip(s)).join(' ')
+document.getElementById('k').innerHTML = '<p><b>chip(status)</b></p>' + ['Confirmed', 'Tentative', 'Cancelled', 'Belum Dikerjakan'].map(s => chip(s)).join(' ') + '<p><b>badges(fasilitas)</b></p>' + badges(['Panggung', 'Sound System', 'Proyektor', 'Layar presentasi', 'Kursi', 'Meja', 'AC', 'Wi-Fi', 'Sumber listrik', 'Pencahayaan area'])
   + '<p><b>info(label, nilai)</b></p>' + info('Venue', 'Ballroom A')
   + '<p><b>inp(label, id, nilai)</b></p>' + inp('Nama Pelanggan', 'contoh', 'Andi')
   + '<p><b>checks(daftar, terpilih)</b></p>' + checks(['AC', 'Kursi'], ['AC']);

@@ -1,12 +1,13 @@
 /* Editor venue/konfigurasi bersama (MG01 Ubah venue dan MG02 Konfigurasi Ballroom):
    draft, validasi, kartu foto, kartu layout, popover fasilitas.
    Halaman memasang: actions, onInput, onChange, onKeydown, onOutside, beforeAct, afterRender, onEscape. */
+const MAX_FOTO=6;
 const Editor={
   start(kind,id){
     const src=kind==='venue'?S.data.venues.find(v=>v.id===id):S.data.configs.find(c=>c.id===id);
     if(!src)return null;
     const d=clone(src);d.price=String(d.price);d.layouts.forEach(l=>l.cap=String(l.cap));
-    U().edit={kind,id,draft:d,errors:null,dirty:false,photoErr:''};U().pop=null;
+    U().edit={kind,id,draft:d,errors:null,dirty:false,photoErr:null,sel:0};U().pop=null;
     return U().edit;
   },
   validate(d){
@@ -37,17 +38,19 @@ const Editor={
   },
 
   /* ---------- tampilan ---------- */
+  /* galeri foto: satu pratinjau besar + satu baris thumbnail. Tinggi kartu tetap berapa pun jumlah fotonya,
+     karena jumlah foto dibatasi MAX_FOTO dan semuanya muat dalam satu baris. */
   photoCard(ed){
-    const ph=ed.draft.photos,main=ph[0];
-    return `<div class="n-card"><div class="n-card__head"><div><h3>${ed.kind==='config'?'Foto konfigurasi':'Foto venue'}</h3><p>Tampil di tampilan Reservation Officer dan Operational Staff.</p></div></div>
-  <div class="n-card__body"><div style="display:flex;gap:var(--n-s4);align-items:flex-start;flex-wrap:wrap">
-   ${main?`<div class="n-photo n-photo--main" style="${photoStyle(main)}" role="img" aria-label="Foto utama"><span class="n-photo__tag">Foto utama</span><button class="n-photo__x" data-act="del-photo" data-i="0" aria-label="Hapus foto utama">${ic('x')}</button></div>`:`<div class="n-photo n-photo--main n-photo--empty" style="font-size:13px">${ic('image')}<br>Belum ada foto untuk ${ed.kind==='config'?'konfigurasi':'venue'} ini</div>`}
-   <div style="display:grid;grid-template-columns:repeat(2,104px);gap:var(--n-s3)">
-    ${ph.slice(1).map((p,i)=>`<div class="n-photo n-photo--tile" style="${photoStyle(p)}" role="img" aria-label="Foto ${i+2}"><button class="n-photo__x" data-act="del-photo" data-i="${i+1}" aria-label="Hapus foto ${i+2}">${ic('x')}</button><button class="n-photo__setmain" data-act="main-photo" data-i="${i+1}">Jadikan utama</button></div>`).join('')}
-    ${ph.length<4?`<button class="n-upload" data-act="pick-photo" id="upload-btn" style="border-style:dashed">${ic('upload')}Unggah</button>`:''}
-   </div></div>
-   ${ed.photoErr?`<div class="n-error-text" role="alert">${ic('alert')}<span>${esc(ed.photoErr)}</span></div>`:''}
-   <div class="n-help">JPG atau PNG, maksimal 2 MB per foto, maksimal 4 foto. Foto pertama menjadi foto utama.</div>
+    const ph=ed.draft.photos,n=ph.length,i=ed.sel=Math.max(0,Math.min(ed.sel||0,n-1)),jenis=ed.kind==='config'?'konfigurasi':'venue',sisa=MAX_FOTO-n;
+    const err=ed.photoErr?`<div class="n-error-text" role="alert">${ic('alert')}<span>${ed.photoErr.map(esc).join('<br>')}</span></div>`:'';
+    return `<div class="n-card"><div class="n-card__head"><div><h3>Foto ${jenis}</h3><p>Tampil di halaman Reservation Officer setelah disimpan.</p></div><span class="n-counter">${n} dari ${MAX_FOTO} foto</span></div>
+  <div class="n-card__body"><div class="n-gallery">
+   ${n?`<div class="n-photo n-gallery__view" style="${photoStyle(ph[i])}" role="img" aria-label="Foto ${i+1} dari ${n}${i?'':', foto utama'}">${i?'':'<span class="n-photo__tag">Foto utama</span>'}</div>
+   <div class="n-gallery__bar"><span aria-live="polite">Foto ${i+1} dari ${n}</span><div class="n-actions">${i?`<button class="n-btn n-btn--secondary n-btn--sm" data-act="main-photo" data-i="${i}">Jadikan foto utama</button>`:''}<button class="n-btn n-btn--danger n-btn--sm" data-act="del-photo" data-i="${i}">${ic('trash')}Hapus foto</button></div></div>
+   <div class="n-gallery__strip" role="group" aria-label="Semua foto">${ph.map((p,k)=>`<button class="n-photo n-gallery__thumb" id="foto${k}" style="${photoStyle(p)}" data-act="view-photo" data-i="${k}" aria-pressed="${k===i}" aria-label="Lihat foto ${k+1}${k?'':' (foto utama)'}"></button>`).join('')}${sisa?`<button class="n-upload" data-act="pick-photo" id="upload-btn" aria-label="Tambah foto, sisa ${sisa}">${ic('plus')}Tambah</button>`:''}</div>`
+   :`<button class="n-upload n-gallery__empty" data-act="pick-photo" id="upload-btn">${ic('upload')}Unggah foto ${jenis}<small>Bisa pilih beberapa foto sekaligus</small></button>`}
+   </div>${err}
+   <div class="n-help">JPG atau PNG, maksimal 2 MB per foto. ${sisa?`Bisa memilih beberapa foto sekaligus, maksimal ${MAX_FOTO}.`:'Hapus salah satu untuk menambah yang baru.'}</div>
    <input type="file" id="photo-input" accept="image/jpeg,image/png" multiple hidden></div></div>`;
   },
   layoutCard(ed,l,i,fixed){
@@ -87,7 +90,7 @@ const Editor={
    ${field('f-desc','Deskripsi',`<textarea class="n-textarea" id="f-desc" data-b="f:desc" rows="3">${esc(d.desc)}</textarea>`,{opt:1})}</div></div>`
     :`<div class="n-card"><div class="n-card__head"><div><h3>${esc(d.name)}</h3><p>${esc(d.area)} · nama konfigurasi tetap</p></div></div><div class="n-card__body">
    ${field('f-price','Harga sewa',`<div class="n-affix" style="max-width:360px"><span class="n-affix__pre">Rp</span><input class="n-input ${err['f-price']?'is-invalid':''}" id="f-price" inputmode="numeric" data-b="f:price" value="${esc(d.price)}" placeholder="Contoh: 12000000" ${err['f-price']?'aria-invalid="true" aria-describedby="f-price-err"':''}></div>`,{err:err['f-price'],help:'Angka saja, tanpa titik atau koma.'})}</div></div>`;
-    return `${alertBox('info','Perubahan hanya berlaku untuk reservasi baru','<span>Reservasi yang sudah dibuat tidak berubah. Foto yang diganti langsung tampil di tampilan Reservation Officer dan Operational Staff.</span>')}
+    return `${alertBox('info','Perubahan hanya berlaku untuk reservasi baru','<span>Reservasi yang sudah dibuat tidak berubah. Foto yang diganti langsung tampil di halaman Reservation Officer.</span>')}
   ${Editor.errorSummary(ed)}
   <div class="n-row" style="flex-wrap:wrap"><div class="n-f1" style="min-width:420px">${info}</div><div style="flex:1;min-width:420px">${Editor.photoCard(ed)}</div></div>
   <div><h2 style="font-size:var(--n-fs-lg)">Layout, kapasitas, fasilitas, dan ketentuan</h2><p class="n-muted" style="margin:4px 0 0">Fasilitas dan ketentuan penggunaan diatur per layout.</p></div>
@@ -102,17 +105,21 @@ const Editor={
     return new Promise(res=>{const img=new Image();img.onload=()=>{try{const m=1200,k=Math.min(1,m/Math.max(img.width,img.height));if(k===1&&type==='image/jpeg'&&dataUrl.length<400000)return res(dataUrl);const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))}catch(e){res(dataUrl)}};img.onerror=()=>res(dataUrl);img.src=dataUrl});
   },
   handleFiles(files){
-    const ed=U().edit;if(!ed)return;ed.photoErr='';
-    const room=4-ed.draft.photos.length;const arr=[...files];const msgs=[];const ok=[];
-    arr.forEach(f=>{
-      if(!/^image\/(jpeg|png)$/.test(f.type)){msgs.push(`${f.name}: format harus JPG atau PNG.`);return}
-      if(f.size>2*1024*1024){msgs.push(`${f.name}: ukuran lebih dari 2 MB.`);return}
-      if(ok.length>=room){if(!msgs.some(m=>m.includes('maksimal 4')))msgs.push('Maksimal 4 foto. Hapus salah satu foto untuk menambah yang baru.');return}
-      ok.push(f);
+    const ed=U().edit;if(!ed)return;
+    const room=MAX_FOTO-ed.draft.photos.length,msgs=[],ok=[];let lebih=0;
+    [...files].forEach(f=>{
+      if(!/^image\/(jpeg|png)$/.test(f.type))msgs.push(`${f.name}: format harus JPG atau PNG.`);
+      else if(f.size>2*1024*1024)msgs.push(`${f.name}: ukuran lebih dari 2 MB.`);
+      else if(ok.length>=room)lebih++;
+      else ok.push(f);
     });
-    if(!ok.length){ed.photoErr=msgs.join(' ');render();return}
-    let pending=ok.length;
-    ok.forEach(f=>{const r=new FileReader();r.onload=()=>{Editor.shrink(r.result,f.type).then(src=>{ed.draft.photos.push({id:uid('p'),src});ed.dirty=true;if(--pending===0){ed.photoErr=msgs.join(' ');render()}})};r.readAsDataURL(f)});
+    if(lebih)msgs.push(`${lebih} foto tidak ditambahkan karena maksimal ${MAX_FOTO} foto.`);
+    const baca=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>Editor.shrink(r.result,f.type).then(res);r.onerror=()=>res(null);r.readAsDataURL(f)});
+    Promise.all(ok.map(baca)).then(a=>{
+      const baru=a.filter(Boolean).map(src=>({id:uid('p'),src}));
+      if(baru.length){ed.sel=ed.draft.photos.length;ed.draft.photos.push(...baru);ed.dirty=true}
+      ed.photoErr=msgs.length?msgs:null;render();
+    });
   },
 
   /* ---------- aksi (data-act) yang dipakai kedua halaman editor ---------- */
@@ -129,8 +136,9 @@ const Editor={
     'add-layout'(){const ed=U().edit;ed.draft.layouts.push({id:uid('l'),name:'',cap:'',facilities:[],terms:''});ed.dirty=true;render()},
     'del-layout'(t){const ed=U().edit,i=+t.dataset.i,l=ed.draft.layouts[i];confirmDialog({title:'Hapus layout?',body:`Layout <b>${esc(l.name||'ke-'+(i+1))}</b> beserta fasilitas dan ketentuannya akan dihapus dari ${esc(ed.draft.name)}. Reservasi yang sudah dibuat tidak berubah.`,yes:'Ya, hapus',no:'Batal',danger:1,onYes:()=>{ed.draft.layouts.splice(i,1);ed.dirty=true;ed.errors=null}})},
     'pick-photo'(){$('#photo-input').click()},
-    'del-photo'(t){const ed=U().edit,i=+t.dataset.i;confirmDialog({title:'Hapus foto ini?',body:'Foto akan dihapus dari tampilan Reservation Officer dan Operational Staff setelah Anda menyimpan perubahan.',yes:'Ya, hapus',no:'Batal',danger:1,onYes:()=>{ed.draft.photos.splice(i,1);ed.dirty=true;ed.photoErr=''}})},
-    'main-photo'(t){const ed=U().edit,i=+t.dataset.i;const[p]=ed.draft.photos.splice(i,1);ed.draft.photos.unshift(p);ed.dirty=true;render()}
+    'del-photo'(t){const ed=U().edit,i=+t.dataset.i;confirmDialog({title:'Hapus foto ini?',body:'Foto akan hilang dari halaman Reservation Officer setelah Anda menyimpan perubahan.',yes:'Ya, hapus',no:'Batal',danger:1,onYes:()=>{ed.draft.photos.splice(i,1);ed.dirty=true;ed.photoErr=null}})},
+    'main-photo'(t){const ed=U().edit,i=+t.dataset.i;const[p]=ed.draft.photos.splice(i,1);ed.draft.photos.unshift(p);ed.sel=0;ed.dirty=true;U().focus='foto0';U().noscroll=true;render()},
+    'view-photo'(t){const u=U();u.edit.sel=+t.dataset.i;u.focus='foto'+t.dataset.i;u.noscroll=true;render()}
   },
 
   /* ---------- pengait ke runtime (dipasang halaman ke objek Page) ---------- */

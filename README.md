@@ -20,7 +20,10 @@ Proyek ini memuat dua peran. Klik profil di ujung kanan topbar untuk berpindah.
 - **Manager**: halaman di root (`venue.html`, `ballroom.html`, `penutupan.html`, `monitoring.html`, dst.).
 - **Reservation Officer** (dari branch hyewon): seluruhnya di `reservation-officer/`, dengan CSS dan JS sendiri. Dipisah folder karena beberapa nama berkas sama dengan milik Manager.
 - Menu ganti peran: `js/core/role.js` dan `css/role.css`, dipakai kedua sisi. Peran baru ditambah lewat daftar `ROLES`.
-- Data kedua peran masih terpisah: Manager di sessionStorage, Reservation Officer di localStorage.
+- Foto venue yang disimpan Manager tampil di pencarian dan detail venue Reservation Officer selama masih di tab yang sama.
+- Data lain kedua peran masih terpisah: Manager di sessionStorage, Reservation Officer di localStorage.
+- Tanggal demo Reservation Officer: 9 November 2026 pukul 09.00 (`SEKARANG` di `reservation-officer/js/data.js`). Tautan "Reset data demo" di kaki halaman mengembalikan data awal.
+- Uji 35 test case Reservation Officer: `tes/uji-reservation-officer.js`. Satu hal belum tercakup: daftar pekerjaan Operational Staff (TC-RO03-05), karena halamannya belum ada.
 
 ## Struktur
 ```
@@ -61,5 +64,5 @@ tes/        uji otomatis Playwright
 Perlu Node.js dan Playwright: `npm install` lalu `npx playwright install chromium`, kemudian `npm test`.
 
 ## Catatan
-- Foto venue adalah ilustrasi placeholder. Fitur foto (JPG/PNG, maks. 2 MB, maks. 4 foto) adalah asumsi desain, tidak ada di SRS.
+- Foto venue adalah ilustrasi placeholder. Fitur foto (JPG/PNG, maks. 2 MB, maks. 6 foto) adalah asumsi desain, tidak ada di SRS.
 - Tanggal "hari ini" dikunci 28 Des 2026 agar peringatan "mendekati waktu" selalu sama.

@@ -5,5 +5,7 @@
 - daftar-reservasi.html, reservasi-detail.html
 - monitoring.html, monitoring-detail.html
 - style-guide.html: style guide dan komponen
-- js/komponen.js: komponen reusable
+- js/data.js: data venue (SRS), data demo, aturan ketersediaan dan batas waktu
+- js/gambar.js: foto dan ilustrasi venue, termasuk foto yang diunggah Manager
+- js/komponen.js: komponen reusable dan pesan error
 - testing-plan.md, testing-script.md
